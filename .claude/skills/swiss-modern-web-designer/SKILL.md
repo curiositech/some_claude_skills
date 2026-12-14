@@ -461,6 +461,20 @@ Swiss Modern is inherently accessibility-friendly when done right:
 - `references/page-templates.md` — Complete page layouts (landing, dashboard, docs, pricing, about)
 - `references/dark-mode.md` — Swiss Modern dark mode: palette inversion, contrast ratios, and implementation
 
+## Demos & Templates
+
+- `demo/index.html` — Full design system demo with all components, anti-pattern comparisons, and dark mode
+- `demo/components.html` — Focused component gallery with every variant and state
+- `templates/landing-page.html` — Copy-paste SaaS landing page starter
+- `templates/dashboard.html` — Copy-paste SaaS dashboard starter
+- `templates/variables.css` — Complete CSS custom properties (light + dark mode)
+- `templates/tokens.json` — Design tokens as JSON (for Figma, Style Dictionary integration)
+- `templates/tailwind.config.js` — Tailwind CSS configuration mapping Swiss Modern tokens
+- `prompts/nano-banana.md` — Tested image generation prompts with settings and what-to-avoid
+- `prompts/hero-images.md` — Hero image, texture, and UI asset generation prompts
+- `prompts/texture-patterns.md` — Background pattern prompts + CSS-only alternatives
+- `assets/inspiration/SOURCES.md` — Curated references with attribution (Stripe, Linear, Vercel, historical Swiss)
+
 ---
 
 ## Pairs With

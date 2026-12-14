@@ -1,0 +1,194 @@
+/*
+ * Swiss Modern Design System — CSS Variables
+ * Copy this file into your project as the foundation for Swiss Modern styling.
+ *
+ * Usage:
+ *   <link rel="stylesheet" href="variables.css">
+ *   <link rel="preconnect" href="https://fonts.googleapis.com">
+ *   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+ */
+
+/* ============================================================
+   LIGHT MODE (default)
+   ============================================================ */
+:root {
+  /* Color — Grayscale Hierarchy */
+  --swiss-black: #000000;
+  --swiss-ink: #1a1a1a;
+  --swiss-charcoal: #404040;
+  --swiss-stone: #6b7280;
+  --swiss-silver: #d1d5db;
+  --swiss-mist: #f3f4f6;
+  --swiss-snow: #f9fafb;
+  --swiss-white: #ffffff;
+
+  /* Color — Accent (replace with your brand color) */
+  --swiss-accent: #0066ff;
+  --swiss-accent-hover: #0052cc;
+  --swiss-accent-light: rgba(0, 102, 255, 0.06);
+
+  /* Color — Semantic */
+  --swiss-danger: #dc2626;
+  --swiss-danger-light: rgba(220, 38, 38, 0.06);
+  --swiss-success: #16a34a;
+  --swiss-success-light: rgba(22, 163, 74, 0.06);
+  --swiss-warning: #ca8a04;
+  --swiss-warning-light: rgba(202, 138, 4, 0.06);
+
+  /* Typography — Font Stacks */
+  --font-swiss: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+  --font-swiss-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* Typography — Perfect Fourth Scale (1.333) */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.333rem;     /* ~21px */
+  --text-2xl: 1.777rem;    /* ~28px */
+  --text-3xl: 2.369rem;    /* ~38px */
+  --text-4xl: 3.157rem;    /* ~50px */
+  --text-5xl: 4.209rem;    /* ~67px */
+  --text-6xl: 5.61rem;     /* ~90px */
+
+  /* Spacing — 8px Base Grid */
+  --space-0: 0;
+  --space-px: 1px;
+  --space-1: 0.25rem;      /* 4px */
+  --space-2: 0.5rem;       /* 8px */
+  --space-3: 0.75rem;      /* 12px */
+  --space-4: 1rem;         /* 16px */
+  --space-5: 1.25rem;      /* 20px */
+  --space-6: 1.5rem;       /* 24px */
+  --space-8: 2rem;         /* 32px */
+  --space-10: 2.5rem;      /* 40px */
+  --space-12: 3rem;        /* 48px */
+  --space-16: 4rem;        /* 64px */
+  --space-20: 5rem;        /* 80px */
+  --space-24: 6rem;        /* 96px */
+  --space-32: 8rem;        /* 128px */
+
+  /* Layout */
+  --max-width: 1200px;
+  --reading-width: 65ch;
+  --gutter: 1.5rem;
+  --margin: 2rem;
+  --section-gap: 6rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 9999px;
+
+  /* Border */
+  --border-color: var(--swiss-silver);
+  --border: 1px solid var(--border-color);
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.03);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.02);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.04), 0 4px 6px rgba(0,0,0,0.02);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.06), 0 8px 10px rgba(0,0,0,0.02);
+
+  /* Motion */
+  --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-instant: 50ms;
+  --duration-fast: 100ms;
+  --duration-normal: 150ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  /* Z-Index */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 500;
+}
+
+
+/* ============================================================
+   DARK MODE — System Preference
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --swiss-black: #fafafa;
+    --swiss-ink: #e4e4e7;
+    --swiss-charcoal: #a1a1aa;
+    --swiss-stone: #71717a;
+    --swiss-silver: #3f3f46;
+    --swiss-mist: #27272a;
+    --swiss-snow: #18181b;
+    --swiss-white: #09090b;
+
+    --swiss-accent: #3b82f6;
+    --swiss-accent-hover: #60a5fa;
+    --swiss-accent-light: rgba(59, 130, 246, 0.15);
+
+    --swiss-danger: #ef4444;
+    --swiss-danger-light: rgba(239, 68, 68, 0.15);
+    --swiss-success: #22c55e;
+    --swiss-success-light: rgba(34, 197, 94, 0.15);
+    --swiss-warning: #eab308;
+    --swiss-warning-light: rgba(234, 179, 8, 0.15);
+
+    --border-color: var(--swiss-silver);
+
+    --shadow-xs: 0 1px 2px rgba(0,0,0,0.2);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
+    --shadow-xl: 0 20px 25px rgba(0,0,0,0.5);
+  }
+}
+
+
+/* ============================================================
+   DARK MODE — Explicit Toggle
+   ============================================================ */
+[data-theme="dark"] {
+  --swiss-black: #fafafa;
+  --swiss-ink: #e4e4e7;
+  --swiss-charcoal: #a1a1aa;
+  --swiss-stone: #71717a;
+  --swiss-silver: #3f3f46;
+  --swiss-mist: #27272a;
+  --swiss-snow: #18181b;
+  --swiss-white: #09090b;
+
+  --swiss-accent: #3b82f6;
+  --swiss-accent-hover: #60a5fa;
+  --swiss-accent-light: rgba(59, 130, 246, 0.15);
+
+  --swiss-danger: #ef4444;
+  --swiss-danger-light: rgba(239, 68, 68, 0.15);
+  --swiss-success: #22c55e;
+  --swiss-success-light: rgba(34, 197, 94, 0.15);
+  --swiss-warning: #eab308;
+  --swiss-warning-light: rgba(234, 179, 8, 0.15);
+
+  --border-color: var(--swiss-silver);
+
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.5);
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

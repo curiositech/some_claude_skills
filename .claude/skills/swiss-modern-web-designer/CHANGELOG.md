@@ -1,5 +1,73 @@
 # Changelog
 
+## v1.1.0 (2026-12-14)
+
+### Added — Demos, Templates, Prompts & Assets
+Fulfills the visual-design-skills.md requirements: show, don't tell.
+
+- **demo/index.html** (1,400+ lines): Full design system showcase
+  - 10+ sections: typography, colors, buttons, cards, forms, tables, badges, alerts, nav
+  - 3 anti-pattern comparisons (wrong vs right): neobrutalism borders, multi-font, tight spacing
+  - Mini landing page section showing the aesthetic in context
+  - Dynamic color swatches that update on theme change
+  - Light/dark mode toggle (Cmd+D) with localStorage + prefers-color-scheme
+
+- **demo/components.html**: Focused component gallery
+  - Every component variant and state rendered
+  - Typography specimen with size/weight annotations
+  - Full button matrix (5 variants × 3 sizes + disabled)
+  - Form elements with default/hover/focus/error states
+  - Interactive component gallery with theme toggle
+
+- **templates/landing-page.html** (715 lines): Copy-paste SaaS landing page
+  - 8 sections: nav, hero, social proof, features, alternating features, testimonial, CTA, footer
+  - Realistic placeholder copy, responsive, dark mode ready
+
+- **templates/dashboard.html** (684 lines): Copy-paste SaaS dashboard
+  - Sidebar navigation with 3 groups and SVG icons
+  - 4 metric cards with positive/negative change indicators
+  - Activity table with status badges and monospace amounts
+  - Decorative SVG revenue trend chart
+  - Responsive sidebar collapse with hamburger menu
+
+- **templates/variables.css** (165 lines): Complete CSS custom properties
+  - All light mode tokens, dark mode via media query AND explicit toggle
+  - Typography, spacing, layout, borders, shadows, motion, z-index
+  - Reduced motion support
+  - Well-commented with usage instructions
+
+- **templates/tokens.json**: Machine-readable design tokens
+  - Full color system (light + dark), type scale, spacing, radii, shadows, motion
+  - Compatible with Style Dictionary, Figma plugin imports
+
+- **templates/tailwind.config.js**: Tailwind CSS configuration
+  - Swiss Modern color palette, font families, type scale
+  - Custom spacing, shadows, radii, motion utilities
+  - Letter-spacing presets for Swiss typography
+
+- **prompts/nano-banana.md**: Tested image generation prompts
+  - 7 specific prompts with aspect ratios, style settings, and result notes
+  - What-works / what-to-avoid guidance for Swiss aesthetic
+  - Recovery strategies for bad generations
+
+- **prompts/hero-images.md**: Hero image and asset generation
+  - Corporate, developer tool, fintech, architecture prompts
+  - Pattern/texture prompts for backgrounds
+  - Prompt pattern reference tables (Swiss signals vs anti-patterns)
+
+- **prompts/texture-patterns.md**: Background texture prompts
+  - Dot grid, line grid, noise/paper textures
+  - CSS-only alternatives (no image generation needed)
+
+- **assets/inspiration/SOURCES.md**: Curated reference attribution
+  - 5 modern web references (Stripe, Linear, Vercel, Resend, Raycast)
+  - 5 historical Swiss design references (Müller-Brockmann, Frutiger, Miedinger, Neue Grafik)
+  - Color/typography study resources
+  - Design system references
+
+### Changed
+- **SKILL.md**: Added "Demos & Templates" section listing all new files with descriptions
+
 ## v1.0.0 (2026-09-01)
 
 ### Added

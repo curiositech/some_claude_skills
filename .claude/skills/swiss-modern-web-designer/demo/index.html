@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiss Modern — Design System Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      var t = localStorage.getItem('swiss-theme');
+      if (t) { document.documentElement.setAttribute('data-theme', t); }
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <style>
+    /* ========================================
+       DESIGN TOKENS — LIGHT MODE
+       ======================================== */
+    :root {
+      --swiss-black: #000000;
+      --swiss-ink: #1a1a1a;
+      --swiss-charcoal: #404040;
+      --swiss-stone: #6b7280;
+      --swiss-silver: #d1d5db;
+      --swiss-mist: #f3f4f6;
+      --swiss-snow: #f9fafb;
+      --swiss-white: #ffffff;
+      --swiss-accent: #0066ff;
+      --swiss-accent-hover: #0052cc;
+      --swiss-accent-light: rgba(0, 102, 255, 0.06);
+      --swiss-danger: #dc2626;
+      --swiss-danger-light: rgba(220, 38, 38, 0.06);
+      --swiss-success: #16a34a;
+      --swiss-success-light: rgba(22, 163, 74, 0.06);
+      --swiss-warning: #ca8a04;
+      --swiss-warning-light: rgba(202, 138, 4, 0.06);
+
+      --font-swiss: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+      --font-swiss-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.333rem;
+      --text-2xl: 1.777rem;
+      --text-3xl: 2.369rem;
+      --text-4xl: 3.157rem;
+      --text-5xl: 4.209rem;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      --max-width: 1200px;
+      --reading-width: 65ch;
+      --gutter: 1.5rem;
+      --margin: 2rem;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 12px;
+      --border-color: var(--swiss-silver);
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.02);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.04), 0 4px 6px rgba(0,0,0,0.02);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,0.06), 0 8px 10px rgba(0,0,0,0.02);
+
+      --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --duration-fast: 100ms;
+      --duration-normal: 150ms;
+      --duration-slow: 300ms;
+    }
+
+    /* ========================================
+       DESIGN TOKENS — DARK MODE
+       ======================================== */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --swiss-black: #fafafa;
+        --swiss-ink: #e4e4e7;
+        --swiss-charcoal: #a1a1aa;
+        --swiss-stone: #71717a;
+        --swiss-silver: #3f3f46;
+        --swiss-mist: #27272a;
+        --swiss-snow: #18181b;
+        --swiss-white: #09090b;
+        --swiss-accent: #3b82f6;
+        --swiss-accent-hover: #60a5fa;
+        --swiss-accent-light: rgba(59, 130, 246, 0.15);
+        --swiss-danger: #ef4444;
+        --swiss-danger-light: rgba(239, 68, 68, 0.15);
+        --swiss-success: #22c55e;
+        --swiss-success-light: rgba(34, 197, 94, 0.15);
+        --swiss-warning: #eab308;
+        --swiss-warning-light: rgba(234, 179, 8, 0.15);
+        --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+        --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+        --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
+        --shadow-xl: 0 20px 25px rgba(0,0,0,0.5);
+      }
+    }
+    [data-theme="dark"] {
+      --swiss-black: #fafafa;
+      --swiss-ink: #e4e4e7;
+      --swiss-charcoal: #a1a1aa;
+      --swiss-stone: #71717a;
+      --swiss-silver: #3f3f46;
+      --swiss-mist: #27272a;
+      --swiss-snow: #18181b;
+      --swiss-white: #09090b;
+      --swiss-accent: #3b82f6;
+      --swiss-accent-hover: #60a5fa;
+      --swiss-accent-light: rgba(59, 130, 246, 0.15);
+      --swiss-danger: #ef4444;
+      --swiss-danger-light: rgba(239, 68, 68, 0.15);
+      --swiss-success: #22c55e;
+      --swiss-success-light: rgba(34, 197, 94, 0.15);
+      --swiss-warning: #eab308;
+      --swiss-warning-light: rgba(234, 179, 8, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,0.5);
+    }
+
+    /* ========================================
+       RESET & BASE
+       ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-swiss);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--swiss-ink);
+      background: var(--swiss-white);
+      font-feature-settings: 'cv01', 'cv02', 'cv03', 'cv04', 'cv11';
+      transition: background var(--duration-slow) var(--ease-default),
+                  color var(--duration-slow) var(--ease-default);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ========================================
+       LAYOUT
+       ======================================== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--margin);
+    }
+    .section {
+      padding: var(--space-24) 0;
+      border-bottom: 1px solid var(--swiss-silver);
+    }
+    .section:last-of-type { border-bottom: none; }
+    .section__overline {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--swiss-stone);
+      margin-bottom: var(--space-3);
+    }
+    .section__title {
+      font-size: var(--text-3xl);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--swiss-black);
+      margin-bottom: var(--space-8);
+      line-height: 1.15;
+    }
+    .section__subtitle {
+      font-size: var(--text-lg);
+      color: var(--swiss-charcoal);
+      max-width: 55ch;
+      margin-bottom: var(--space-10);
+      line-height: 1.6;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .section { padding: var(--space-16) 0; }
+      .container { padding: 0 var(--space-4); }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ========================================
+       1. HEADER / NAV
+       ======================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--swiss-silver);
+      transition: background var(--duration-slow) var(--ease-default);
+    }
+    [data-theme="dark"] .nav {
+      background: rgba(9,9,11,0.85);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .nav {
+        background: rgba(9,9,11,0.85);
+      }
+    }
+    .nav__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-4) var(--margin);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__logo {
+      font-weight: 700;
+      font-size: var(--text-lg);
+      letter-spacing: -0.02em;
+      color: var(--swiss-black);
+      text-decoration: none;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      list-style: none;
+    }
+    .nav__links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--swiss-charcoal);
+      text-decoration: none;
+      transition: color var(--duration-normal) var(--ease-default);
+    }
+    .nav__links a:hover { color: var(--swiss-black); }
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--swiss-silver);
+      border-radius: var(--radius-md);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--swiss-charcoal);
+      font-size: 18px;
+      transition: all var(--duration-normal) var(--ease-default);
+    }
+    .theme-toggle:hover {
+      background: var(--swiss-mist);
+      border-color: var(--swiss-stone);
+      color: var(--swiss-black);
+    }
+    @media (max-width: 768px) {
+      .nav__links { gap: var(--space-4); }
+      .nav__links .hide-mobile { display: none; }
+    }
+
+    /* ========================================
+       2. TYPOGRAPHY SCALE
+       ======================================== */
+    .type-specimen {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-8);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--swiss-mist);
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-label {
+      flex-shrink: 0;
+      width: 180px;
+      font-size: var(--text-xs);
+      font-family: var(--font-swiss-mono);
+      color: var(--swiss-stone);
+      line-height: 1.4;
+    }
+    .type-sample { color: var(--swiss-black); }
+    @media (max-width: 768px) {
+      .type-row { flex-direction: column; gap: var(--space-2); }
+      .type-label { width: auto; }
+    }
+
+    /* ========================================
+       3. COLOR PALETTE
+       ======================================== */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--space-4);
+    }
+    .swatch {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--swiss-silver);
+    }
+    .swatch__color {
+      height: 72px;
+      transition: background var(--duration-slow) var(--ease-default);
+    }
+    .swatch__info {
+      padding: var(--space-3);
+      background: var(--swiss-snow);
+      transition: background var(--duration-slow) var(--ease-default);
+    }
+    .swatch__name {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--swiss-black);
+    }
+    .swatch__hex {
+      font-size: var(--text-xs);
+      font-family: var(--font-swiss-mono);
+      color: var(--swiss-stone);
+    }
+    .swatch__usage {
+      font-size: 10px;
+      color: var(--swiss-stone);
+      margin-top: 2px;
+    }
+
+    /* ========================================
+       4. BUTTONS
+       ======================================== */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+    .btn-row-label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--swiss-stone);
+      width: 100px;
+      flex-shrink: 0;
+    }
+    .swiss-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-family: var(--font-swiss);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-default);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .swiss-btn:focus-visible { outline: 2px solid var(--swiss-accent); outline-offset: 2px; }
+    .swiss-btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+    .swiss-btn--primary { background: var(--swiss-black); color: var(--swiss-white); }
+    .swiss-btn--primary:hover { opacity: 0.85; box-shadow: var(--shadow-sm); }
+    .swiss-btn--secondary { background: var(--swiss-white); color: var(--swiss-ink); border-color: var(--swiss-silver); }
+    .swiss-btn--secondary:hover { background: var(--swiss-mist); border-color: var(--swiss-stone); }
+    .swiss-btn--ghost { background: transparent; color: var(--swiss-charcoal); }
+    .swiss-btn--ghost:hover { background: var(--swiss-mist); color: var(--swiss-black); }
+    .swiss-btn--accent { background: var(--swiss-accent); color: #fff; }
+    .swiss-btn--accent:hover { background: var(--swiss-accent-hover); box-shadow: var(--shadow-sm); }
+    .swiss-btn--danger { background: var(--swiss-white); color: var(--swiss-danger); border-color: var(--swiss-danger); }
+    .swiss-btn--danger:hover { background: var(--swiss-danger); color: #fff; }
+    .swiss-btn--sm { font-size: var(--text-xs); padding: 0.375rem 0.75rem; }
+    .swiss-btn--lg { font-size: var(--text-base); padding: 0.75rem 1.5rem; }
+
+    /* ========================================
+       5. CARDS
+       ======================================== */
+    .card {
+      background: var(--swiss-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      transition: border-color var(--duration-normal) var(--ease-default),
+                  box-shadow var(--duration-normal) var(--ease-default);
+    }
+    .card:hover { border-color: var(--swiss-stone); }
+    .card--elevated {
+      border-color: transparent;
+      box-shadow: var(--shadow-sm);
+    }
+    .card--elevated:hover { box-shadow: var(--shadow-md); }
+    .card__label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--swiss-stone);
+      margin-bottom: var(--space-1);
+    }
+    .card__value {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--swiss-black);
+      line-height: 1;
+      margin-bottom: var(--space-1);
+    }
+    .card__change {
+      font-size: var(--text-sm);
+      color: var(--swiss-stone);
+    }
+    .card__change--positive { color: var(--swiss-success); }
+    .card__change--negative { color: var(--swiss-danger); }
+    .card__title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--swiss-black);
+      margin-bottom: var(--space-2);
+    }
+    .card__body {
+      font-size: var(--text-sm);
+      color: var(--swiss-charcoal);
+      line-height: 1.6;
+    }
+    .card__icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--swiss-mist);
+      border-radius: var(--radius-md);
+      color: var(--swiss-ink);
+      margin-bottom: var(--space-4);
+      font-size: 20px;
+    }
+
+    /* ========================================
+       6. FORM ELEMENTS
+       ======================================== */
+    .form-group { margin-bottom: var(--space-6); max-width: 400px; }
+    .form-label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--swiss-ink);
+      margin-bottom: var(--space-2);
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-swiss);
+      font-size: var(--text-sm);
+      color: var(--swiss-ink);
+      background: var(--swiss-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: border-color var(--duration-normal), box-shadow var(--duration-normal);
+    }
+    .form-input:hover, .form-textarea:hover, .form-select:hover { border-color: var(--swiss-stone); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--swiss-accent);
+      box-shadow: 0 0 0 3px var(--swiss-accent-light);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--swiss-stone); }
+    .form-input--error { border-color: var(--swiss-danger); }
+    .form-input--error:focus { box-shadow: 0 0 0 3px var(--swiss-danger-light); }
+    .form-hint { font-size: var(--text-xs); color: var(--swiss-stone); margin-top: var(--space-1); }
+    .form-error { font-size: var(--text-xs); color: var(--swiss-danger); margin-top: var(--space-1); }
+    .form-textarea { min-height: 100px; resize: vertical; }
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2rem;
+    }
+    .form-row { display: flex; gap: var(--space-8); }
+    @media (max-width: 768px) { .form-row { flex-direction: column; gap: var(--space-6); } }
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .checkbox-label, .radio-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--swiss-ink);
+      cursor: pointer;
+    }
+    .swiss-checkbox, .swiss-radio {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--swiss-silver);
+      cursor: pointer;
+      transition: all var(--duration-fast);
+      flex-shrink: 0;
+    }
+    .swiss-checkbox { border-radius: var(--radius-sm); }
+    .swiss-radio { border-radius: 50%; }
+    .swiss-checkbox:checked {
+      background: var(--swiss-accent);
+      border-color: var(--swiss-accent);
+    }
+    .swiss-checkbox:checked::after {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 9px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      margin: 1px auto 0;
+    }
+    .swiss-radio:checked {
+      border-color: var(--swiss-accent);
+      border-width: 5px;
+    }
+    .swiss-checkbox:focus-visible, .swiss-radio:focus-visible {
+      outline: 2px solid var(--swiss-accent);
+      outline-offset: 2px;
+    }
+
+    /* ========================================
+       7. TABLE
+       ======================================== */
+    .swiss-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+    .swiss-table thead { border-bottom: 2px solid var(--swiss-black); }
+    .swiss-table th {
+      font-weight: 600;
+      font-size: var(--text-xs);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--swiss-stone);
+      text-align: left;
+      padding: var(--space-3) var(--space-4);
+    }
+    .swiss-table td {
+      padding: var(--space-4);
+      color: var(--swiss-ink);
+      border-bottom: 1px solid var(--swiss-mist);
+    }
+    .swiss-table tbody tr:hover { background: var(--swiss-snow); }
+    .swiss-table .mono {
+      font-family: var(--font-swiss-mono);
+      font-size: 0.85em;
+      font-variant-numeric: tabular-nums;
+    }
+    .table-wrapper { overflow-x: auto; }
+
+    /* ========================================
+       8. BADGES & ALERTS
+       ======================================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      background: var(--swiss-mist);
+      color: var(--swiss-charcoal);
+    }
+    .badge--accent { background: var(--swiss-accent-light); color: var(--swiss-accent); }
+    .badge--success { background: var(--swiss-success-light); color: var(--swiss-success); }
+    .badge--danger { background: var(--swiss-danger-light); color: var(--swiss-danger); }
+    .badge--warning { background: var(--swiss-warning-light); color: var(--swiss-warning); }
+    .badge--dot::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .alert {
+      display: flex;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      border: 1px solid;
+    }
+    .alert--info { background: var(--swiss-accent-light); border-color: rgba(0,102,255,0.15); color: var(--swiss-ink); }
+    .alert--success { background: var(--swiss-success-light); border-color: rgba(22,163,74,0.15); color: var(--swiss-ink); }
+    .alert--warning { background: var(--swiss-warning-light); border-color: rgba(202,138,4,0.15); color: var(--swiss-ink); }
+    .alert--danger { background: var(--swiss-danger-light); border-color: rgba(220,38,38,0.15); color: var(--swiss-ink); }
+    .alert__icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+    .alert__title { font-weight: 600; margin-bottom: var(--space-1); }
+    .alerts-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+
+    /* ========================================
+       9. NAVIGATION COMPONENTS
+       ======================================== */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--swiss-silver);
+      margin-bottom: var(--space-6);
+    }
+    .tab {
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--swiss-stone);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      cursor: pointer;
+      font-family: var(--font-swiss);
+      transition: color var(--duration-normal), border-color var(--duration-normal);
+    }
+    .tab:hover { color: var(--swiss-ink); }
+    .tab--active { color: var(--swiss-black); border-bottom-color: var(--swiss-black); }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--swiss-stone);
+      margin-bottom: var(--space-6);
+    }
+    .breadcrumbs a { color: var(--swiss-stone); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--swiss-ink); }
+    .breadcrumbs__sep { color: var(--swiss-silver); font-size: var(--text-xs); }
+    .breadcrumbs__current { color: var(--swiss-ink); font-weight: 500; }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+    .page-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      font-family: var(--font-swiss);
+      color: var(--swiss-charcoal);
+      background: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+    .page-btn:hover { background: var(--swiss-mist); }
+    .page-btn--active { background: var(--swiss-black); color: var(--swiss-white); }
+
+    /* ========================================
+       10. ANTI-PATTERN COMPARISON
+       ======================================== */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      margin-bottom: var(--space-10);
+    }
+    @media (max-width: 768px) { .comparison { grid-template-columns: 1fr; } }
+    .comparison__panel {
+      position: relative;
+      padding: var(--space-8);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--swiss-silver);
+      overflow: hidden;
+    }
+    .comparison__badge {
+      position: absolute;
+      top: var(--space-3);
+      right: var(--space-3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .comparison__badge--wrong { background: #dc2626; color: #fff; }
+    .comparison__badge--right { background: #16a34a; color: #fff; }
+    .comparison__label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--swiss-stone);
+      margin-bottom: var(--space-4);
+    }
+    .comparison__panel--wrong { opacity: 0.75; }
+
+    /* Anti-pattern specific: neobrutalism card */
+    .anti-neo-card {
+      background: #fff;
+      border: 3px solid #000;
+      box-shadow: 6px 6px 0 #000;
+      padding: 1.5rem;
+    }
+    .anti-neo-card h3 { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .anti-neo-card p { font-size: 0.9rem; }
+
+    /* Anti-pattern specific: multi-font */
+    .anti-multi-font h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .anti-multi-font .subtitle { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: #666; margin-bottom: 0.5rem; }
+    .anti-multi-font p { font-family: 'Open Sans', sans-serif; font-size: 0.9rem; line-height: 1.5; }
+
+    /* Anti-pattern specific: tight layout */
+    .anti-tight { display: flex; flex-direction: column; gap: 4px; }
+    .anti-tight .item {
+      background: var(--swiss-mist);
+      padding: 4px 6px;
+      font-size: 12px;
+      border-radius: 2px;
+    }
+
+    /* ========================================
+       11. MINI LANDING PAGE
+       ======================================== */
+    .mini-landing {
+      background: var(--swiss-snow);
+      border-radius: var(--radius-xl);
+      padding: var(--space-16) var(--space-8);
+      border: 1px solid var(--swiss-silver);
+    }
+    .mini-landing__hero {
+      max-width: 600px;
+      margin-bottom: var(--space-16);
+    }
+    .mini-landing__overline {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--swiss-accent);
+      margin-bottom: var(--space-4);
+    }
+    .mini-landing__headline {
+      font-size: clamp(2rem, 4vw, var(--text-4xl));
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--swiss-black);
+      margin-bottom: var(--space-6);
+    }
+    .mini-landing__subtitle {
+      font-size: var(--text-lg);
+      color: var(--swiss-charcoal);
+      max-width: 50ch;
+      line-height: 1.6;
+      margin-bottom: var(--space-8);
+    }
+    .mini-landing__cta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .mini-landing__link {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--swiss-accent);
+      text-decoration: none;
+    }
+    .mini-landing__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ========================================
+       12. FOOTER
+       ======================================== */
+    .footer {
+      padding: var(--space-12) 0;
+      text-align: center;
+      color: var(--swiss-stone);
+      font-size: var(--text-sm);
+    }
+    .footer__logo {
+      font-weight: 700;
+      color: var(--swiss-charcoal);
+      margin-bottom: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. HEADER ========== -->
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">Swiss Modern</a>
+      <ul class="nav__links">
+        <li><a href="#typography" class="hide-mobile">Typography</a></li>
+        <li><a href="#colors" class="hide-mobile">Colors</a></li>
+        <li><a href="#components" class="hide-mobile">Components</a></li>
+        <li><a href="#landing">Landing</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme (Cmd+D)">
+            <span id="themeIcon">&#9790;</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ========== 2. TYPOGRAPHY SCALE ========== -->
+    <section class="section" id="typography">
+      <div class="container">
+        <div class="section__overline">Typography</div>
+        <h2 class="section__title">Type Scale</h2>
+        <p class="section__subtitle">One typeface family. Hierarchy through size, weight, and tracking. Perfect Fourth ratio (1.333).</p>
+
+        <div class="type-specimen">
+          <div class="type-row">
+            <div class="type-label">Display — 5xl<br>4.209rem · 700<br>tracking -0.025em</div>
+            <div class="type-sample" style="font-size:var(--text-5xl);font-weight:700;letter-spacing:-0.025em;line-height:1.05;color:var(--swiss-black)">Build better.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">H1 — 4xl<br>3.157rem · 600<br>tracking -0.02em</div>
+            <div class="type-sample" style="font-size:var(--text-4xl);font-weight:600;letter-spacing:-0.02em;line-height:1.1;color:var(--swiss-black)">Page Heading</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">H2 — 3xl<br>2.369rem · 600<br>tracking -0.015em</div>
+            <div class="type-sample" style="font-size:var(--text-3xl);font-weight:600;letter-spacing:-0.015em;line-height:1.15;color:var(--swiss-black)">Section Title</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">H3 — 2xl<br>1.777rem · 600<br>tracking -0.01em</div>
+            <div class="type-sample" style="font-size:var(--text-2xl);font-weight:600;letter-spacing:-0.01em;line-height:1.2;color:var(--swiss-black)">Subsection</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">H4 — xl<br>1.333rem · 600<br>tracking -0.005em</div>
+            <div class="type-sample" style="font-size:var(--text-xl);font-weight:600;letter-spacing:-0.005em;line-height:1.3;color:var(--swiss-black)">Card Title</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">Body — base<br>1rem · 400<br>tracking 0</div>
+            <div class="type-sample" style="font-size:var(--text-base);font-weight:400;line-height:1.6;color:var(--swiss-ink);max-width:65ch">The International Typographic Style uses mathematical grid systems and strict hierarchies to organize visual information with clarity and objectivity.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">Small — sm<br>0.875rem · 400</div>
+            <div class="type-sample" style="font-size:var(--text-sm);font-weight:400;line-height:1.5;color:var(--swiss-charcoal)">Secondary text for supporting information and metadata.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">Caption — xs<br>0.75rem · 400</div>
+            <div class="type-sample" style="font-size:var(--text-xs);line-height:1.4;color:var(--swiss-stone)">Figure 1 — Müller-Brockmann grid analysis, 1961</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">Overline — xs<br>0.75rem · 600<br>tracking 0.06em · uppercase</div>
+            <div class="type-sample" style="font-size:var(--text-xs);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--swiss-stone)">Platform Overview</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">Mono — 0.9em<br>JetBrains Mono</div>
+            <div class="type-sample" style="font-family:var(--font-swiss-mono);font-size:0.9em;letter-spacing:-0.02em;color:var(--swiss-ink)">const grid = repeat(12, 1fr);</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. COLOR PALETTE ========== -->
+    <section class="section" id="colors">
+      <div class="container">
+        <div class="section__overline">Color</div>
+        <h2 class="section__title">Palette</h2>
+        <p class="section__subtitle">Maximum 3 hues: black, white, one accent. The gray scale builds information hierarchy. Color communicates function, never decoration.</p>
+
+        <div class="swatch-grid" id="swatchGrid">
+          <!-- Populated by JS to show correct colors for current theme -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. BUTTONS ========== -->
+    <section class="section" id="components">
+      <div class="container">
+        <div class="section__overline">Components</div>
+        <h2 class="section__title">Buttons</h2>
+
+        <div class="btn-row">
+          <span class="btn-row-label">Variants</span>
+          <button class="swiss-btn swiss-btn--primary">Primary</button>
+          <button class="swiss-btn swiss-btn--secondary">Secondary</button>
+          <button class="swiss-btn swiss-btn--ghost">Ghost</button>
+          <button class="swiss-btn swiss-btn--accent">Accent</button>
+          <button class="swiss-btn swiss-btn--danger">Danger</button>
+        </div>
+        <div class="btn-row">
+          <span class="btn-row-label">Sizes</span>
+          <button class="swiss-btn swiss-btn--primary swiss-btn--sm">Small</button>
+          <button class="swiss-btn swiss-btn--primary">Default</button>
+          <button class="swiss-btn swiss-btn--primary swiss-btn--lg">Large</button>
+        </div>
+        <div class="btn-row">
+          <span class="btn-row-label">States</span>
+          <button class="swiss-btn swiss-btn--primary" disabled>Disabled</button>
+          <button class="swiss-btn swiss-btn--secondary" disabled>Disabled</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. CARDS ========== -->
+    <section class="section">
+      <div class="container">
+        <div class="section__overline">Components</div>
+        <h2 class="section__title">Cards</h2>
+
+        <div class="grid-4" style="margin-bottom: var(--space-8);">
+          <div class="card" style="padding: var(--space-6);">
+            <div class="card__label">Revenue</div>
+            <div class="card__value">$124,500</div>
+            <div class="card__change card__change--positive">&#8593; 12.3%</div>
+          </div>
+          <div class="card" style="padding: var(--space-6);">
+            <div class="card__label">Users</div>
+            <div class="card__value">12,847</div>
+            <div class="card__change card__change--positive">&#8593; 8.1%</div>
+          </div>
+          <div class="card" style="padding: var(--space-6);">
+            <div class="card__label">Conversion</div>
+            <div class="card__value">3.2%</div>
+            <div class="card__change card__change--positive">&#8593; 0.4%</div>
+          </div>
+          <div class="card" style="padding: var(--space-6);">
+            <div class="card__label">Churn</div>
+            <div class="card__value">2.1%</div>
+            <div class="card__change card__change--negative">&#8593; 0.3%</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card__icon">&#9881;</div>
+            <div class="card__title">Automation</div>
+            <div class="card__body">Build workflows that run on autopilot. Trigger actions based on events, schedules, or conditions.</div>
+          </div>
+          <div class="card card--elevated">
+            <div class="card__icon">&#9733;</div>
+            <div class="card__title">Analytics</div>
+            <div class="card__body">Real-time dashboards with custom metrics. Track what matters, ignore what doesn't.</div>
+          </div>
+          <div class="card">
+            <div class="card__icon">&#9889;</div>
+            <div class="card__title">Performance</div>
+            <div class="card__body">Sub-100ms response times globally. Edge-deployed infrastructure that scales with you.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6. FORM ELEMENTS ========== -->
+    <section class="section">
+      <div class="container">
+        <div class="section__overline">Components</div>
+        <h2 class="section__title">Form Elements</h2>
+
+        <div class="form-row">
+          <div style="flex:1;max-width:400px">
+            <div class="form-group">
+              <label class="form-label" for="demo-name">Full Name</label>
+              <input type="text" id="demo-name" class="form-input" placeholder="Enter your name">
+              <div class="form-hint">As it appears on your ID</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="demo-email">Email Address</label>
+              <input type="email" id="demo-email" class="form-input form-input--error" value="invalid-email">
+              <div class="form-error">Please enter a valid email address</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="demo-select">Plan</label>
+              <select id="demo-select" class="form-select">
+                <option>Starter — Free</option>
+                <option>Pro — $29/mo</option>
+                <option>Enterprise — Custom</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="demo-textarea">Message</label>
+              <textarea id="demo-textarea" class="form-textarea" placeholder="Tell us about your project..."></textarea>
+            </div>
+          </div>
+          <div style="flex:1;max-width:300px">
+            <div class="form-group">
+              <div class="form-label">Notifications</div>
+              <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" class="swiss-checkbox" checked> Email updates</label>
+                <label class="checkbox-label"><input type="checkbox" class="swiss-checkbox"> SMS alerts</label>
+                <label class="checkbox-label"><input type="checkbox" class="swiss-checkbox"> Weekly digest</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">Billing Cycle</div>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="billing" class="swiss-radio" checked> Monthly</label>
+                <label class="radio-label"><input type="radio" name="billing" class="swiss-radio"> Annual (save 20%)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7. TABLE ========== -->
+    <section class="section">
+      <div class="container">
+        <div class="section__overline">Components</div>
+        <h2 class="section__title">Table</h2>
+
+        <div class="table-wrapper">
+          <table class="swiss-table">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">#INV-1042</td>
+                <td>Acme Corporation</td>
+                <td class="mono">$2,400.00</td>
+                <td><span class="badge badge--success badge--dot">Paid</span></td>
+                <td>Jan 31, 2026</td>
+              </tr>
+              <tr>
+                <td class="mono">#INV-1041</td>
+                <td>Globex Industries</td>
+                <td class="mono">$8,750.00</td>
+                <td><span class="badge badge--success badge--dot">Paid</span></td>
+                <td>Jan 28, 2026</td>
+              </tr>
+              <tr>
+                <td class="mono">#INV-1040</td>
+                <td>Initech LLC</td>
+                <td class="mono">$1,200.00</td>
+                <td><span class="badge badge--warning badge--dot">Pending</span></td>
+                <td>Jan 25, 2026</td>
+              </tr>
+              <tr>
+                <td class="mono">#INV-1039</td>
+                <td>Umbrella Corp</td>
+                <td class="mono">$15,000.00</td>
+                <td><span class="badge badge--danger badge--dot">Overdue</span></td>
+                <td>Jan 15, 2026</td>
+              </tr>
+              <tr>
+                <td class="mono">#INV-1038</td>
+                <td>Stark Industries</td>
+                <td class="mono">$4,320.00</td>
+                <td><span class="badge badge--success badge--dot">Paid</span></td>
+                <td>Jan 12, 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 8. BADGES & ALERTS ========== -->
+    <section class="section">
+      <div class="container">
+        <div class="section__overline">Components</div>
+        <h2 class="section__title">Badges &amp; Alerts</h2>
+
+        <div style="margin-bottom: var(--space-10);">
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-3); align-items:center;">
+            <span class="badge">Default</span>
+            <span class="badge badge--accent">Accent</span>
+            <span class="badge badge--success">Success</span>
+            <span class="badge badge--danger">Danger</span>
+            <span class="badge badge--warning">Warning</span>
+            <span class="badge badge--accent badge--dot">With Dot</span>
+            <span class="badge badge--success badge--dot">Active</span>
+            <span class="badge badge--danger badge--dot">Critical</span>
+          </div>
+        </div>
+
+        <div class="alerts-stack" style="max-width:600px;">
+          <div class="alert alert--info">
+            <span class="alert__icon">&#8505;</span>
+            <div><div class="alert__title">Information</div>Your API key will expire in 7 days. Regenerate it in Settings.</div>
+          </div>
+          <div class="alert alert--success">
+            <span class="alert__icon">&#10003;</span>
+            <div><div class="alert__title">Success</div>Deployment completed. All 42 tests passed.</div>
+          </div>
+          <div class="alert alert--warning">
+            <span class="alert__icon">&#9888;</span>
+            <div><div class="alert__title">Warning</div>Rate limit approaching. 892 of 1,000 requests used this hour.</div>
+          </div>
+          <div class="alert alert--danger">
+            <span class="alert__icon">&#10007;</span>
+            <div><div class="alert__title">Error</div>Build failed on commit <span style="font-family:var(--font-swiss-mono);font-size:0.85em">a1b2c3d</span>. Check the CI logs.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 9. NAVIGATION COMPONENTS ========== -->
+    <section class="section">
+      <div class="container">
+        <div class="section__overline">Components</div>
+        <h2 class="section__title">Navigation</h2>
+
+        <div style="margin-bottom: var(--space-10);">
+          <h3 style="font-size:var(--text-xl);font-weight:600;color:var(--swiss-black);margin-bottom:var(--space-4)">Tabs</h3>
+          <div class="tabs">
+            <button class="tab tab--active">Overview</button>
+            <button class="tab">Analytics</button>
+            <button class="tab">Settings</button>
+            <button class="tab">Billing</button>
+          </div>
+          <p style="font-size:var(--text-sm);color:var(--swiss-charcoal)">Tab content area — the active tab's panel renders here.</p>
+        </div>
+
+        <div style="margin-bottom: var(--space-10);">
+          <h3 style="font-size:var(--text-xl);font-weight:600;color:var(--swiss-black);margin-bottom:var(--space-4)">Breadcrumbs</h3>
+          <div class="breadcrumbs">
+            <a href="#">Home</a>
+            <span class="breadcrumbs__sep">/</span>
+            <a href="#">Products</a>
+            <span class="breadcrumbs__sep">/</span>
+            <a href="#">Analytics</a>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current">Dashboard</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:var(--text-xl);font-weight:600;color:var(--swiss-black);margin-bottom:var(--space-4)">Pagination</h3>
+          <div class="pagination">
+            <button class="page-btn">&laquo;</button>
+            <button class="page-btn">&lsaquo;</button>
+            <button class="page-btn page-btn--active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn">&rsaquo;</button>
+            <button class="page-btn">&raquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 10. ANTI-PATTERN COMPARISON ========== -->
+    <section class="section" id="antipatterns">
+      <div class="container">
+        <div class="section__overline">Anti-Patterns</div>
+        <h2 class="section__title">Wrong vs Right</h2>
+        <p class="section__subtitle">Swiss Modern is defined as much by what it avoids as what it uses. These comparisons show the most common mistakes.</p>
+
+        <!-- Anti-pattern 1: Heavy Borders/Shadows -->
+        <h3 style="font-size:var(--text-xl);font-weight:600;color:var(--swiss-black);margin-bottom:var(--space-4)">Borders &amp; Shadows</h3>
+        <div class="comparison">
+          <div class="comparison__panel comparison__panel--wrong">
+            <span class="comparison__badge comparison__badge--wrong">Wrong</span>
+            <div class="comparison__label">Neobrutalism-style</div>
+            <div class="anti-neo-card">
+              <h3>Feature Card</h3>
+              <p>3px black border, 6px hard offset shadow, uppercase bold. This is neobrutalism, not Swiss Modern.</p>
+            </div>
+          </div>
+          <div class="comparison__panel">
+            <span class="comparison__badge comparison__badge--right">Right</span>
+            <div class="comparison__label">Swiss Modern</div>
+            <div class="card" style="padding:var(--space-6)">
+              <div class="card__title">Feature Card</div>
+              <div class="card__body">1px silver border, no shadow, generous padding, restrained typography. Content speaks, chrome whispers.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anti-pattern 2: Multiple Typefaces -->
+        <h3 style="font-size:var(--text-xl);font-weight:600;color:var(--swiss-black);margin-bottom:var(--space-4)">Typography</h3>
+        <div class="comparison">
+          <div class="comparison__panel comparison__panel--wrong">
+            <span class="comparison__badge comparison__badge--wrong">Wrong</span>
+            <div class="comparison__label">Multiple font families</div>
+            <div class="anti-multi-font">
+              <h3>Three Fonts Walk Into a Bar</h3>
+              <div class="subtitle">Playfair for headlines, Montserrat for subheads</div>
+              <p>And Open Sans for body. Each font pulls in a different direction. The page has no unified voice — just a typographic argument.</p>
+            </div>
+          </div>
+          <div class="comparison__panel">
+            <span class="comparison__badge comparison__badge--right">Right</span>
+            <div class="comparison__label">Single family, hierarchy via weight</div>
+            <div>
+              <div style="font-size:var(--text-2xl);font-weight:600;letter-spacing:-0.01em;color:var(--swiss-black);margin-bottom:var(--space-2)">One Font, Many Expressions</div>
+              <div style="font-size:var(--text-sm);font-weight:500;color:var(--swiss-charcoal);margin-bottom:var(--space-2)">Inter at weight 500 for subheads</div>
+              <div style="font-size:var(--text-sm);font-weight:400;color:var(--swiss-ink);line-height:1.6">Inter at weight 400 for body. Size and weight create hierarchy. The page speaks with one voice — clear, consistent, authoritative.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anti-pattern 3: Tight Spacing -->
+        <h3 style="font-size:var(--text-xl);font-weight:600;color:var(--swiss-black);margin-bottom:var(--space-4)">Spacing</h3>
+        <div class="comparison">
+          <div class="comparison__panel comparison__panel--wrong">
+            <span class="comparison__badge comparison__badge--wrong">Wrong</span>
+            <div class="comparison__label">Cramped layout</div>
+            <div class="anti-tight">
+              <div class="item"><strong>Revenue</strong> $124,500 &#8593;12%</div>
+              <div class="item"><strong>Users</strong> 12,847 &#8593;8%</div>
+              <div class="item"><strong>Conversion</strong> 3.2% &#8593;0.4%</div>
+              <div class="item"><strong>Churn</strong> 2.1% &#8593;0.3%</div>
+              <div class="item"><strong>NPS</strong> 72 &#8593;4</div>
+              <div class="item"><strong>ARPU</strong> $48 &#8593;$3</div>
+            </div>
+          </div>
+          <div class="comparison__panel">
+            <span class="comparison__badge comparison__badge--right">Right</span>
+            <div class="comparison__label">Generous Swiss spacing</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+              <div style="padding:var(--space-4) 0;border-bottom:1px solid var(--swiss-mist)">
+                <div style="font-size:var(--text-xs);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--swiss-stone);margin-bottom:var(--space-1)">Revenue</div>
+                <div style="font-size:var(--text-2xl);font-weight:700;color:var(--swiss-black);letter-spacing:-0.02em">$124,500</div>
+              </div>
+              <div style="padding:var(--space-4) 0;border-bottom:1px solid var(--swiss-mist)">
+                <div style="font-size:var(--text-xs);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--swiss-stone);margin-bottom:var(--space-1)">Users</div>
+                <div style="font-size:var(--text-2xl);font-weight:700;color:var(--swiss-black);letter-spacing:-0.02em">12,847</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 11. MINI LANDING PAGE ========== -->
+    <section class="section" id="landing">
+      <div class="container">
+        <div class="section__overline">In Context</div>
+        <h2 class="section__title">Mini Landing Page</h2>
+        <p class="section__subtitle">The Swiss Modern aesthetic applied to a realistic landing page section.</p>
+
+        <div class="mini-landing">
+          <div class="mini-landing__hero">
+            <div class="mini-landing__overline">Developer Platform</div>
+            <h2 class="mini-landing__headline">Ship faster.<br>Break nothing.</h2>
+            <p class="mini-landing__subtitle">The modern platform for teams who care about code quality. From commit to production in under two minutes.</p>
+            <div class="mini-landing__cta-row">
+              <button class="swiss-btn swiss-btn--primary swiss-btn--lg">Get Started &mdash; Free</button>
+              <a href="#" class="mini-landing__link">View documentation &rarr;</a>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card__icon">&#128640;</div>
+              <div class="card__title">Instant Deploys</div>
+              <div class="card__body">Push to main and watch it go live. Zero-config CI/CD that just works.</div>
+            </div>
+            <div class="card">
+              <div class="card__icon">&#128270;</div>
+              <div class="card__title">Observability</div>
+              <div class="card__body">Real-time logs, traces, and metrics. Find the needle before the haystack catches fire.</div>
+            </div>
+            <div class="card">
+              <div class="card__icon">&#128274;</div>
+              <div class="card__title">Security</div>
+              <div class="card__body">SOC 2 Type II certified. Automatic dependency scanning on every commit.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 12. FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__logo">Swiss Modern Design System</div>
+      <p>&copy; 2026 &middot; Built with mathematical precision and generous whitespace</p>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // Theme toggle
+    (function() {
+      var toggle = document.getElementById('themeToggle');
+      var icon = document.getElementById('themeIcon');
+
+      function getTheme() {
+        return document.documentElement.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+
+      function updateIcon() {
+        icon.textContent = getTheme() === 'dark' ? '☀' : '☾';
+      }
+
+      toggle.addEventListener('click', function() {
+        var next = getTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('swiss-theme', next); } catch(e) {}
+        updateIcon();
+        renderSwatches();
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'd') {
+          e.preventDefault();
+          toggle.click();
+        }
+      });
+
+      updateIcon();
+    })();
+
+    // Color swatches — render dynamically to pick up current theme
+    function renderSwatches() {
+      var isDark = (document.documentElement.getAttribute('data-theme') === 'dark') ||
+        (!document.documentElement.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      var lightColors = [
+        { name: 'Black',   hex: '#000000', var: '--swiss-black',   usage: 'Headlines' },
+        { name: 'Ink',     hex: '#1a1a1a', var: '--swiss-ink',     usage: 'Body text' },
+        { name: 'Charcoal',hex: '#404040', var: '--swiss-charcoal',usage: 'Secondary' },
+        { name: 'Stone',   hex: '#6b7280', var: '--swiss-stone',   usage: 'Tertiary' },
+        { name: 'Silver',  hex: '#d1d5db', var: '--swiss-silver',  usage: 'Borders' },
+        { name: 'Mist',    hex: '#f3f4f6', var: '--swiss-mist',    usage: 'Backgrounds' },
+        { name: 'Snow',    hex: '#f9fafb', var: '--swiss-snow',    usage: 'Cards' },
+        { name: 'White',   hex: '#ffffff', var: '--swiss-white',   usage: 'Page bg' },
+        { name: 'Accent',  hex: '#0066ff', var: '--swiss-accent',  usage: 'Links, CTAs' },
+        { name: 'Danger',  hex: '#dc2626', var: '--swiss-danger',  usage: 'Errors' },
+        { name: 'Success', hex: '#16a34a', var: '--swiss-success', usage: 'Positive' },
+        { name: 'Warning', hex: '#ca8a04', var: '--swiss-warning', usage: 'Caution' },
+      ];
+
+      var darkColors = [
+        { name: 'Black',   hex: '#fafafa', var: '--swiss-black',   usage: 'Headlines' },
+        { name: 'Ink',     hex: '#e4e4e7', var: '--swiss-ink',     usage: 'Body text' },
+        { name: 'Charcoal',hex: '#a1a1aa', var: '--swiss-charcoal',usage: 'Secondary' },
+        { name: 'Stone',   hex: '#71717a', var: '--swiss-stone',   usage: 'Tertiary' },
+        { name: 'Silver',  hex: '#3f3f46', var: '--swiss-silver',  usage: 'Borders' },
+        { name: 'Mist',    hex: '#27272a', var: '--swiss-mist',    usage: 'Backgrounds' },
+        { name: 'Snow',    hex: '#18181b', var: '--swiss-snow',    usage: 'Cards' },
+        { name: 'White',   hex: '#09090b', var: '--swiss-white',   usage: 'Page bg' },
+        { name: 'Accent',  hex: '#3b82f6', var: '--swiss-accent',  usage: 'Links, CTAs' },
+        { name: 'Danger',  hex: '#ef4444', var: '--swiss-danger',  usage: 'Errors' },
+        { name: 'Success', hex: '#22c55e', var: '--swiss-success', usage: 'Positive' },
+        { name: 'Warning', hex: '#eab308', var: '--swiss-warning', usage: 'Caution' },
+      ];
+
+      var colors = isDark ? darkColors : lightColors;
+      var grid = document.getElementById('swatchGrid');
+      grid.innerHTML = '';
+
+      colors.forEach(function(c) {
+        var swatch = document.createElement('div');
+        swatch.className = 'swatch';
+        swatch.innerHTML =
+          '<div class="swatch__color" style="background:' + c.hex + '"></div>' +
+          '<div class="swatch__info">' +
+            '<div class="swatch__name">' + c.name + '</div>' +
+            '<div class="swatch__hex">' + c.hex + '</div>' +
+            '<div class="swatch__usage">' + c.usage + '</div>' +
+          '</div>';
+        grid.appendChild(swatch);
+      });
+    }
+
+    renderSwatches();
+  </script>
+
+</body>
+</html>
