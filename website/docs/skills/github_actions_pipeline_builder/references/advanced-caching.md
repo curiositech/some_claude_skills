@@ -277,7 +277,7 @@ Cache build outputs for monorepo tools.
 
 ### Cache Limits
 
-- **Per repository**: 10 GB total
+- **Per repository**: 10 GB included by default. Admins can [raise the limit](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#usage-limits-and-eviction-policy), and usage above 10 GB is billed
 - **Per cache entry**: No hard limit (but slow if &gt;1 GB)
 - **Retention**: 7 days if not accessed
 
@@ -397,6 +397,8 @@ jobs:
 1. Compress before caching
 2. Exclude unnecessary files
 3. Split into multiple caches
+4. Raise the repository's cache limit (usage above 10 GB is billed)
+5. Use runners with their own cache backend, such as [Depot](https://depot.dev/docs/cache/integrations/github-actions), where `actions/cache` works unchanged with no size limit
 
 ### Stale Cache
 
